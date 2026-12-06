@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "courtyard-triangle",
+  "name": "Courtyard triangle",
+  "description": "Three drones lift off, form a ring at 1.1 m, sync, turn and land. Starts with two deliberate errors to try the validator.",
+  "slots": [
+    "lead",
+    "left",
+    "right"
+  ],
+  "groups": {
+    "wings": [
+      "left",
+      "right"
+    ]
+  },
+  "steps": [
+    {
+      "step_id": "lift",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "takeoff"
+      },
+      "timeout_s": 20,
+      "on_fail": "land_all"
+    },
+    {
+      "step_id": "ring",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "formation",
+        "kind": "circle",
+        "spacing_cm": 100,
+        "radius_cm": 120,
+        "center_offset": {
+          "x": 0,
+          "y": 150,
+          "z": 110
+        },
+        "altitude_stagger_cm": 0,
+        "custom_offsets": {},
+        "speed_cms": 40
+      },
+      "timeout_s": 30,
+      "on_fail": "abort"
+    },
+    {
+      "step_id": "sync-ring",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "barrier",
+        "barrier_id": "ring-formed",
+        "participants": [
+          {
+            "kind": "all",
+            "value": null
+          }
+        ],
+        "timeout_s": 20
+      },
+      "timeout_s": 30,
+      "on_fail": "abort"
+    },
+    {
+      "step_id": "turn",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "rotate",
+        "direction": "cw",
+        "degrees": 90
+      },
+      "timeout_s": 15,
+      "on_fail": "abort"
+    },
+    {
+      "step_id": "scout",
+      "target": {
+        "kind": "slot",
+        "value": "lead"
+      },
+      "action": {
+        "type": "move",
+        "direction": "forward",
+        "distance_cm": 600
+      },
+      "timeout_s": 20,
+      "on_fail": "skip"
+    },
+    {
+      "step_id": "wings-up",
+      "target": {
+        "kind": "group",
+        "value": "wings"
+      },
+      "action": {
+        "type": "move",
+        "direction": "up",
+        "distance_cm": 40
+      },
+      "timeout_s": 15,
+      "on_fail": "skip"
+    },
+    {
+      "step_id": "hold",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "hover",
+        "duration_s": 3
+      },
+      "timeout_s": 10,
+      "on_fail": "abort"
+    },
+    {
+      "step_id": "down",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "land"
+      },
+      "timeout_s": 20,
+      "on_fail": "land_all"
+    }
+  ]
+}

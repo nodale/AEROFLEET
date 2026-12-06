@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "perimeter-sweep",
+  "name": "Perimeter sweep",
+  "description": "Two drones fly a line along the back edge and hold position for inspection.",
+  "slots": [
+    "north",
+    "south"
+  ],
+  "groups": {},
+  "steps": [
+    {
+      "step_id": "lift",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "takeoff"
+      },
+      "timeout_s": 20,
+      "on_fail": "land_all"
+    },
+    {
+      "step_id": "pace",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "set_speed",
+        "speed_cms": 60
+      },
+      "timeout_s": 5,
+      "on_fail": "abort"
+    },
+    {
+      "step_id": "line-up",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "formation",
+        "kind": "line",
+        "spacing_cm": 200,
+        "radius_cm": null,
+        "center_offset": {
+          "x": 0,
+          "y": 220,
+          "z": 120
+        },
+        "altitude_stagger_cm": 0,
+        "custom_offsets": {},
+        "speed_cms": 50
+      },
+      "timeout_s": 30,
+      "on_fail": "abort"
+    },
+    {
+      "step_id": "sweep",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "go",
+        "offset": {
+          "x": 120,
+          "y": 0,
+          "z": 0
+        },
+        "speed_cms": 40,
+        "pad_id": null
+      },
+      "timeout_s": 20,
+      "on_fail": "abort"
+    },
+    {
+      "step_id": "inspect",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "hover",
+        "duration_s": 5
+      },
+      "timeout_s": 10,
+      "on_fail": "abort"
+    }
+  ]
+}

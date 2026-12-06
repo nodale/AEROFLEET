@@ -1,0 +1,40 @@
+# AEROFLEET configuration
+# mode: mock  -> simulated drones (no hardware), scenario switches enabled
+# mode: tello -> real Tello EDU drones in station mode via djitellopy
+mode: mock
+
+server: {host: 127.0.0.1, port: 8000}
+
+# Where the mission frame (x right, y forward, in cm) sits on the OpenStreetMap basemap.
+# Placeholder location: set it to your flying site and check the local drone rules first.
+geo: {lat: 52.4731, lon: 13.4019, heading_deg: 0}
+
+# Open map data: OpenStreetMap tiles (ODbL). Respect the tile usage policy, or point this at your own tile server.
+tiles:
+  url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  max_zoom: 19
+
+safety:
+  battery_warn_pct: 25
+  battery_critical_pct: 15
+  temp_max_c: 85
+  link_stale_s: 1.0
+  link_lost_s: 3.0
+  link_lost_action: land
+  max_height_cm: 300
+  max_pad_radius_cm: 400
+  command_rate_limit_hz: 10.0
+
+# With djitellopy all drones send state to local port 8890; give each one its own video port
+# (assign it once with aerofleet.driver.tello.assign_ports(drone, 8890, local_video_port)).
+# home: pad position in the mission frame (cm). sim: start state for mock mode only.
+drones:
+  - {drone_id: TT-01, ip: 192.168.10.11, local_video_port: 11111, groups: [alpha], home: [-180, 0], pad_id: 1, sim: {battery: 87}}
+  - {drone_id: TT-02, ip: 192.168.10.12, local_video_port: 11113, groups: [alpha], home: [-60, 0], pad_id: 2, sim: {battery: 64, airborne_cm: 90}}
+  - {drone_id: TT-03, ip: 192.168.10.13, local_video_port: 11115, groups: [alpha], home: [60, 0], pad_id: 3, sim: {battery: 71}}
+  - {drone_id: TT-04, ip: 192.168.10.14, local_video_port: 11117, groups: [alpha], home: [180, 0], pad_id: 4, sim: {battery: 22}}
+  - {drone_id: TT-05, ip: 192.168.10.15, local_video_port: 11119, groups: [bravo], home: [-180, -150], pad_id: 5, sim: {battery: 93}}
+  - {drone_id: TT-06, ip: 192.168.10.16, local_video_port: 11121, groups: [bravo], home: [-60, -150], pad_id: 6, sim: {battery: 58, airborne_cm: 120}}
+  - {drone_id: TT-07, ip: 192.168.10.17, local_video_port: 11123, groups: [bravo], home: [60, -150], pad_id: 7, sim: {battery: 45}}
+  - {drone_id: TT-08, ip: 192.168.10.18, local_video_port: 11125, groups: [bravo], home: [180, -150], pad_id: 8, sim: {battery: 100, online: false}}
