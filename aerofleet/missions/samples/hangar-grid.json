@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "mission_id": "hangar-grid",
+  "name": "Grid show",
+  "description": "Four drones form a staggered 2 x 2 grid, the front-left one flips, all land.",
+  "slots": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "groups": {
+    "front": [
+      "a",
+      "b"
+    ]
+  },
+  "steps": [
+    {
+      "step_id": "lift",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "takeoff"
+      },
+      "timeout_s": 20,
+      "on_fail": "land_all"
+    },
+    {
+      "step_id": "grid",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "formation",
+        "kind": "grid",
+        "spacing_cm": 130,
+        "radius_cm": null,
+        "center_offset": {
+          "x": 0,
+          "y": 120,
+          "z": 100
+        },
+        "altitude_stagger_cm": 20,
+        "custom_offsets": {},
+        "speed_cms": 40
+      },
+      "timeout_s": 30,
+      "on_fail": "abort"
+    },
+    {
+      "step_id": "sync",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "barrier",
+        "barrier_id": "grid-set",
+        "participants": [
+          {
+            "kind": "all",
+            "value": null
+          }
+        ],
+        "timeout_s": 20
+      },
+      "timeout_s": 30,
+      "on_fail": "abort"
+    },
+    {
+      "step_id": "show",
+      "target": {
+        "kind": "slot",
+        "value": "a"
+      },
+      "action": {
+        "type": "flip",
+        "direction": "forward"
+      },
+      "timeout_s": 10,
+      "on_fail": "skip"
+    },
+    {
+      "step_id": "down",
+      "target": {
+        "kind": "all",
+        "value": null
+      },
+      "action": {
+        "type": "land"
+      },
+      "timeout_s": 20,
+      "on_fail": "land_all"
+    }
+  ]
+}
